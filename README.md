@@ -5,7 +5,7 @@ A [Laravel Rust](https://laravel.com/rust) package that configures your applicat
 ## Requirements
 
 - Rust 1.99 or newer
-- `laravel-rust` 0.1 with a database driver
+- `laravel-rust` 0.2 with a database driver
 - [`laravel-fileable`](https://github.com/toneflix/laravel-fileable-rs), which stores file options
 
 ## Installation

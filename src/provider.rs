@@ -6,6 +6,8 @@ use laravel::foundation::ServiceProvider;
 use crate::DbConfigConfig;
 use crate::files::COLLECTION;
 
+laravel::db::migrations!(fn migrations = "database/migrations");
+
 /// Registers the configuration, migrations and `dbconfig:*` commands, and adds the `dbconfig`
 /// collection to laravel-fileable.
 ///
@@ -18,8 +20,7 @@ impl ServiceProvider for DbConfigServiceProvider {
     }
 
     fn register(&self, app: &mut Registrar) {
-        app.migrations()
-            .add(laravel::db::migrations!("database/migrations"));
+        app.migrations().add(migrations());
         crate::commands::register(app);
     }
 
