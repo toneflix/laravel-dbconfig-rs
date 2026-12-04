@@ -29,7 +29,7 @@ fn configure() -> ApplicationBuilder {
         .for_testing(env!("CARGO_MANIFEST_DIR"))
         .with_envs([
             ("DB_CONNECTION", "sqlite"),
-            ("DATABASE_URL", "sqlite://target/testing.sqlite?mode=rwc"),
+            ("DATABASE_URL", "sqlite::memory:"),
         ])
         .with_providers(|providers| {
             providers.add(FileableServiceProvider);
